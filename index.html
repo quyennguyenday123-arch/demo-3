@@ -194,9 +194,36 @@
     background-color: #1976D2;
   }
 
+  .music-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  background: #ffffffcc;
+  backdrop-filter: blur(5px);
+  border: none;
+  padding: 10px 15px;
+  border-radius: 10px;
+  font-size: 20px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  transition: all 0.3s ease;
+  }
+
+  .music-btn:hover {
+    background: #fff;
+    transform: scale(1.1);
+  }
+
   </style>
 </head>
 <body>
+  <audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- Nút điều khiển nhạc -->
+  <button class="music-btn" onclick="toggleMusic()">Updating...</button>
+
   <!-- Nút menu 3 gạch -->
   <div class="menu-icon" onclick="toggleMenu()">☰</div>
 
@@ -213,14 +240,14 @@
   <!-- Nội dung chính -->
   <div class="container">
     <img src="demo.jpg" alt="Ảnh bạn bè" class="avatar">
-    <h1>Bạn có muốn làm bạn với tôi không? 💖</h1>
+    <h1>Bạn có muốn cho tôi tiền không ? 💖</h1>
     <div class="button-wrapper" id="btnWrap">
       <button class="btn yes" onclick="yesClick()">Có</button>
       <button class="btn no" id="noBtn" onclick="moveNo()">Không</button>
     </div>
       <!-- ✨ Thêm phần này ngay tại đây -->
     <div class="reason-box" id="reasonBox">
-      <h3>Tại sao bạn lại muốn làm bạn với tôi? 💭</h3>
+      <h3>hãy nhập số tiền bạn muốn gửi cho tôi 💭</h3>
       <textarea id="reasonInput" placeholder="Nhập câu trả lời của bạn ở đây..."></textarea>
       <br>
       <button class="btn send" onclick="sendReason()">Gửi</button>
@@ -263,12 +290,23 @@ function sendReason() {
   }
 
   const reasonBox = document.getElementById("reasonBox");
-  reasonBox.innerHTML = `<h3>Cảm ơn bạn! ❤️</h3><p>Lý do của bạn: "${reason}"</p>`;
+  reasonBox.innerHTML = `<h3>Cảm ơn bạn! ❤️</h3><p> <h2>sẽ chuyển hướng sau 1.5s</h2> </p>`;
 
   // ⏳ Delay 1.5 giây rồi mới chuyển trang
   setTimeout(() => {
     window.location.href = "https://www.facebook.com/nguyen.quyen.560941";
   }, 1500);
+
+  function toggleMusic() {
+  const music = document.getElementById("bgMusic");
+  if (music.paused) {
+    music.play();
+  } else {
+    music.pause();
+  }
+
+}
+
 }
 
 </script>
